@@ -23,6 +23,15 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - name: Verify tag matches package.json version
+        env:
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$TAG_NAME" ]; then
+            echo "::error::Tag $TAG_NAME does not match package.json version $version (expected v$version)"
+            exit 1
+          fi
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm compile
@@ -34,8 +43,10 @@ jobs:
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
+          generate_release_notes: true
           files: |
             .output/diagram-as-code-extension-*-chrome.zip
             .output/diagram-as-code-extension-*-firefox.zip
+            .output/diagram-as-code-extension-*-sources.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

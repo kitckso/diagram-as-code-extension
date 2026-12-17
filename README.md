@@ -40,7 +40,7 @@ Mermaid links store pako/deflate-compressed editor state in the URL fragment; th
 - The only stored setting is the link-intercept toggle, kept in browser sync storage.
 - The extension reads diagram links and code locally in order to open the editor when you act on them. Diagram code is passed to VPasCode in the editor URL fragment only when you choose to open a diagram.
 
-The content script runs on all websites (`*://*/*`) to detect and intercept diagram links, so the browser will ask for permission to read and change data on all sites. It only inspects links and acts when you click a supported diagram link. The extension also requests `activeTab`, `contextMenus`, `scripting`, and `storage` permissions for its right-click and popup features.
+The content script runs on all websites (`*://*/*`) to detect and intercept diagram links, so the browser will ask for permission to read and change data on all sites. It only inspects links and acts when you click a supported diagram link. The extension also requests `activeTab`, `contextMenus`, `scripting`, and `storage` permissions for its right-click and popup features. See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
 
 ## Install
 

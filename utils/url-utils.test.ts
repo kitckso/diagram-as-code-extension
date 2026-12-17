@@ -97,4 +97,22 @@ describe('toEditorCode', () => {
     const code = await toEditorCode(parsed);
     expect(plantumlDecode(code)).toBe(source);
   });
+
+  it('rejects malformed compressed Mermaid payloads', async () => {
+    const invalidBase64 = parseDiagramUrl('https://mermaid.live/edit#pako:!!!not-base64!!!')!;
+    await expect(toEditorCode(invalidBase64)).rejects.toThrow();
+
+    const invalidDeflate = parseDiagramUrl(
+      `https://mermaid.live/edit#pako:${Buffer.from('not deflate data').toString('base64url')}`,
+    )!;
+    await expect(toEditorCode(invalidDeflate)).rejects.toThrow();
+  });
+
+  it('rejects malformed base64 and Kroki payloads', async () => {
+    const badMermaidBase64 = parseDiagramUrl('https://mermaid.live/edit#base64:!!!not-base64!!!')!;
+    await expect(toEditorCode(badMermaidBase64)).rejects.toThrow();
+
+    const badKroki = parseDiagramUrl('https://kroki.io/mermaid/svg/!!!not-base64!!!')!;
+    await expect(toEditorCode(badKroki)).rejects.toThrow();
+  });
 });

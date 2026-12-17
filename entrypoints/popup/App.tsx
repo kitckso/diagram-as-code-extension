@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Info, Loader2 } from 'lucide-react';
 import { features } from '../../utils/storage';
 import { encodePlantUml } from '../../utils/plantuml-encode';
@@ -20,12 +20,24 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState('');
   const iconUrl = browser.runtime.getURL('/icon/128.png');
+  const aboutButtonRef = useRef<HTMLButtonElement>(null);
+  const aboutHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousViewRef = useRef<View>('main');
 
   useEffect(() => {
     features.getValue().then((t) => setReplaceOnClick(t.replaceOnClick));
     detectCurrentPageDiagram();
     setVersion(browser.runtime.getManifest().version);
   }, []);
+
+  useEffect(() => {
+    if (view === 'about') {
+      aboutHeadingRef.current?.focus({ preventScroll: true });
+    } else if (previousViewRef.current === 'about') {
+      aboutButtonRef.current?.focus({ preventScroll: true });
+    }
+    previousViewRef.current = view;
+  }, [view]);
 
   async function detectCurrentPageDiagram() {
     try {
@@ -89,6 +101,7 @@ function App() {
                 <p className="text-[11px] text-slate-500">PlantUML · Mermaid · Graphviz</p>
               </div>
               <button
+                ref={aboutButtonRef}
                 type="button"
                 onClick={() => setView('about')}
                 aria-label="About"
@@ -133,7 +146,11 @@ function App() {
                     <div className="mt-3 line-clamp-2 max-w-full break-all font-mono text-[10px] text-slate-400">
                       {pageDiagram.originalUrl}
                     </div>
-                    {error && <p className="mt-2 text-[11px] text-red-600">{error}</p>}
+                    {error && (
+                      <p role="alert" className="mt-2 text-[11px] text-red-600">
+                        {error}
+                      </p>
+                    )}
                     <button
                       type="button"
                       onClick={openCurrentPageInEditor}
@@ -177,10 +194,20 @@ function App() {
                     autoCapitalize="off"
                     value={diagramCode}
                     onChange={(e) => setDiagramCode(e.target.value)}
+                    onKeyDown={(e) => {
+                      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                        e.preventDefault();
+                        void openDiagram();
+                      }
+                    }}
                     placeholder={'graph TD\n  A --> B'}
                     className="w-full flex-1 resize-none rounded-2xl border border-orange-200 bg-white px-3 py-2 font-mono text-xs leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 motion-reduce:transition-none"
                   />
-                  {error && <p className="text-[11px] text-red-600">{error}</p>}
+                  {error && (
+                    <p role="alert" className="text-[11px] text-red-600">
+                      {error}
+                    </p>
+                  )}
                   <button
                     type="button"
                     disabled={!diagramCode.trim()}
@@ -205,7 +232,11 @@ function App() {
           </div>
         </div>
         <div className="w-80 shrink-0" inert={view !== 'about'} aria-hidden={view !== 'about'}>
-          <AboutView version={version} onBack={() => setView('main')} />
+          <AboutView
+            version={version}
+            onBack={() => setView('main')}
+            headingRef={aboutHeadingRef}
+          />
         </div>
       </div>
     </div>
