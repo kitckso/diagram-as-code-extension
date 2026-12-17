@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagram as Code — Browser Extension</title>
+    <meta
+      name="description"
+      content="Open PlantUML, Mermaid, and Graphviz diagram links in one unified online editor."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --orange: #f97316;
+        --orange-dark: #ea580c;
+        --slate-900: #0f172a;
+        --slate-700: #334155;
+        --slate-500: #64748b;
+        --slate-200: #e2e8f0;
+        --orange-50: #fff7ed;
+        --orange-100: #ffedd5;
+        --white: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        color: var(--slate-900);
+        background: var(--orange-50);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--orange-dark);
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        padding: 64px 0 32px;
+        text-align: center;
+      }
+      .logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        line-height: 1.15;
+        margin: 16px 0 8px;
+        letter-spacing: -0.02em;
+      }
+      .tagline {
+        max-width: 560px;
+        margin: 0 auto;
+        color: var(--slate-700);
+        font-size: 1.1rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .btn-primary {
+        background: var(--orange);
+        color: var(--white);
+      }
+      .btn-primary:hover {
+        background: var(--orange-dark);
+      }
+      .btn-secondary {
+        background: var(--white);
+        color: var(--slate-700);
+        border: 1px solid var(--slate-200);
+      }
+      .btn-secondary:hover {
+        border-color: var(--orange);
+        color: var(--slate-900);
+      }
+      .demo {
+        margin: 40px auto 0;
+        max-width: 420px;
+        padding: 12px;
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgb(15 23 42 / 8%);
+      }
+      .demo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+      main {
+        padding-bottom: 48px;
+      }
+      section {
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 20px;
+        padding: 24px 28px;
+        margin-top: 24px;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+      }
+      ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--slate-700);
+      }
+      li + li {
+        margin-top: 6px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px 24px;
+      }
+      .card {
+        background: var(--orange-50);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 0.95rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--slate-500);
+        font-size: 0.9rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.88em;
+        background: var(--orange-100);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+      footer {
+        text-align: center;
+        color: var(--slate-500);
+        font-size: 0.85rem;
+        padding: 0 24px 48px;
+      }
+      footer p {
+        max-width: 720px;
+        margin: 0 auto 8px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <img
+        class="logo"
+        src="https://raw.githubusercontent.com/kitckso/diagram-as-code-extension/main/public/icon/icon.svg"
+        alt="Diagram as Code icon"
+      />
+      <h1>Diagram as Code</h1>
+      <p class="tagline">
+        Open PlantUML, Mermaid, and Graphviz diagram links in one unified online editor — instead of
+        bouncing between separate tools.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/kitckso/diagram-as-code-extension/releases/latest"
+          >Download latest release</a
+        >
+        <a class="btn btn-secondary" href="https://github.com/kitckso/diagram-as-code-extension"
+          >View on GitHub</a
+        >
+        <a class="btn btn-secondary" href="https://www.vpascode.com/">Open the editor</a>
+      </div>
+      <div class="demo">
+        <img
+          src="https://raw.githubusercontent.com/kitckso/diagram-as-code-extension/main/assets/popup-demo.gif"
+          alt="Popup demo: detected diagram, paste code, and About"
+        />
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>What it does</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Link interception</h3>
+            <p>
+              Clicking a supported diagram link opens it in the editor instead. Toggle on/off from
+              the popup.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Page detection</h3>
+            <p>
+              Visiting a diagram editor page shows a button in the popup to open that diagram in the
+              unified editor.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Right-click actions</h3>
+            <p>
+              Open a diagram link, or selected PlantUML, Mermaid, or Graphviz source, straight from
+              the context menu.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Popup paste</h3>
+            <p>Paste diagram code into the popup and open it in the editor with one click.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Supported sources</h2>
+        <ul>
+          <li><strong>PlantUML</strong> — plantuml.com, editor.plantuml.com, planttext.com</li>
+          <li>
+            <strong>Mermaid</strong> — mermaid.live, mermaid.ai, mermaidchart.com, mermaid.ink
+          </li>
+          <li>
+            <strong>Graphviz</strong> — GraphvizOnline, Edotor, Graphviz Visual Editor, Viz.js,
+            QuickChart, Image-Charts
+          </li>
+          <li><strong>Kroki</strong> — kroki.io</li>
+          <li><strong>Gravizo</strong> — g.gravizo.com</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Install</h2>
+        <ul>
+          <li>
+            <strong>Chrome / Chromium / Edge</strong>: download <code>...-chrome.zip</code> from the
+            latest release, unzip it, then load the folder via <code>chrome://extensions</code> →
+            Developer mode → Load unpacked.
+          </li>
+          <li>
+            <strong>Firefox</strong>: download <code>...-firefox.zip</code>, unzip it, then load
+            <code>manifest.json</code> via <code>about:debugging#/runtime/this-firefox</code> → Load
+            Temporary Add-on.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Privacy</h2>
+        <p>
+          No accounts, analytics, telemetry, or data collection. No remote code or background
+          network requests. The only stored setting is the link-intercept toggle, kept in browser
+          sync storage. Diagram code is passed to VPasCode in the editor URL only when you choose to
+          open a diagram.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built with WXT, React, and Tailwind CSS. Manifest V3 for Chrome and Manifest V2 for Firefox.
+      </p>
+      <p>
+        This is an independent project and is not affiliated with or endorsed by VPasCode, PlantUML,
+        Mermaid, Graphviz, Kroki, or the other linked services. All names and trademarks belong to
+        their respective owners.
+      </p>
+    </footer>
+  </body>
+</html>
