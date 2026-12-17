@@ -1,0 +1,50 @@
+{
+  "name": "diagram-as-code-extension",
+  "description": "Open PlantUML, Mermaid, and Graphviz diagrams in a unified online editor",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kitckso/diagram-as-code-extension.git"
+  },
+  "homepage": "https://github.com/kitckso/diagram-as-code-extension#readme",
+  "bugs": {
+    "url": "https://github.com/kitckso/diagram-as-code-extension/issues"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox",
+    "compile": "tsc --noEmit",
+    "postinstall": "wxt prepare",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@webext-core/messaging": "^4.0.2",
+    "lucide-react": "^1.93.0",
+    "plantuml-encoder": "^1.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}
