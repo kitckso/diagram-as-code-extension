@@ -8,7 +8,14 @@ Click a diagram link on any page, open a diagram editor page, or paste diagram c
 
 ## Where diagrams open
 
-Links are routed to [VPasCode](https://www.vpascode.com/), a unified platform that supports PlantUML, Mermaid, and Graphviz. Routing all diagram types to one place is a deliberate choice: it keeps a single consistent editor instead of using separate tools.
+Links are routed to [VPasCode](https://www.vpascode.com/editor/), a unified editor that supports PlantUML, Mermaid, and Graphviz. Routing all diagram types to one place is a deliberate choice: one consistent interface instead of bouncing between separate tools.
+
+### Why VPasCode?
+
+- **All diagram types in one editor** — PlantUML, Mermaid, and Graphviz, plus ECharts and Markmap.
+- **More than a renderer** — it is Visual Paradigm's diagram-as-code editor, with built-in AI to generate diagrams from a prompt, modify existing ones with text instructions, translate labels, and fix syntax errors.
+- **Free core, premium AI** — core editing and export to SVG, PNG, or PDF are free; the advanced AI features are in premium editions.
+- **Edit, not just view** — the extension doesn't just send links to another renderer; it lands you in an editor where AI can help you change the diagram.
 
 ## Features
 

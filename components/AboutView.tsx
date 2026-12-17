@@ -43,13 +43,15 @@ export default function AboutView({ version, onBack, headingRef }: AboutViewProp
             Diagrams open in VPasCode (
             <button
               type="button"
-              onClick={() => browser.tabs.create({ url: 'https://www.vpascode.com/' })}
+              onClick={() => browser.tabs.create({ url: 'https://www.vpascode.com/editor/' })}
               className="font-medium text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-orange-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
             >
               vpascode.com
             </button>
-            ), a unified platform for PlantUML, Mermaid, and Graphviz. Routing everything to one
-            editor keeps every diagram type in one place instead of separate tools.
+            ), Visual Paradigm's diagram-as-code editor. It handles PlantUML, Mermaid, and Graphviz
+            (plus ECharts and Markmap) in one place, with built-in AI to generate, modify,
+            translate, and fix diagrams. Core editing and SVG/PNG/PDF export are free; advanced AI
+            features are premium.
           </p>
         </div>
 
